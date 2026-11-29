@@ -13,7 +13,7 @@ Kort, maskinlæsbar overlevering til en ny session. `npm run status` viser branc
 - ECC-plugin blev tilføjet (PR #3) og fjernet igen: blev ikke indlæst i cloud-session og overlapper superpowers (72 agenter/328 skills).
 
 ## Næste
-- Crawl4AI: tillad værter i miljøets netværk for de sites, der skal crawles (eller kør lokalt); evt. MCP-server senere.
+- Crawl4AI: opret personligt miljø `appfactory` fra pc (godkendelse virker ikke i Android-appen): fuld netværksadgang + setup-script `if [ -d Appfactory ]; then (cd Appfactory && npm ci --no-audit --no-fund && sh scripts/setup-crawl.sh); fi`. Start ny session på det. Evt. MCP-server senere.
 - Overvej Lighthouse CI (PWA/ydelse) via `/upgrade-stack`.
 - Mulige app-forbedringer: forslag 1, 2, 4, 7, 8 (fortryd-sletning, mørk tilstand, app-badge, filterfaner, forfaldsdato).
 - Næste app: brug `/build-app` med én kort beskrivelse.

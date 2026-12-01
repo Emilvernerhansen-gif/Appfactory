@@ -1,4 +1,4 @@
-// Browser end-to-end test of the starter app in Chromium at 360x800 and 412x915.
+// Browser end-to-end test of the Taulov house app in Chromium at 360x800 and 412x915.
 // Uses a locally available Playwright (no npm dependency). Exits 2 with "SKIPPED"
 // when Playwright/Chromium is missing, so a skip is never reported as a pass.
 import { createRequire } from 'node:module';
@@ -35,63 +35,83 @@ async function run(width, height) {
   page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
   page.on('pageerror', e => errors.push(e.message));
   page.on('dialog', d => d.accept());
+  await context.route('https://images.boligsiden.dk/**', r => r.fulfill({ path: 'public/icon-192.png', contentType: 'image/png' })); // no external network in tests
   const step = async (name, fn) => {
     try { await fn(); passed++; if (verbose) console.log(`ok   ${width}px ${name}`); }
     catch (e) { failures++; console.log(`FAIL ${width}px ${name}: ${e.message}`); }
   };
-  const titles = () => page.locator('#items li span').allTextContents();
+  const titles = () => page.locator('#items li.card h2').allTextContents();
+  const prices = () => page.locator('#items .price').evaluateAll(n => n.map(e => +e.textContent.replace(/\D/g, '')));
+  const kms = () => page.locator('#items .card .muted:first-of-type').evaluateAll(n => n.map(e => +e.textContent.match(/([\d,]+) km/)[1].replace(',', '.')));
 
   await page.goto(base);
-  await step('empty state', async () => assert.match(await page.locator('#items').innerText(), /Ingen opgaver/));
-  await step('create', async () => {
-    await page.fill('#title', 'Pumpe'); await page.click('#submit');
-    await page.fill('#title', 'Ventil'); await page.press('#title', 'Enter');
-    assert.deepEqual(await titles(), ['Pumpe', 'Ventil']);
-    assert.equal(await page.textContent('#open'), '2');
+  await page.waitForSelector('#items li.card');
+  const total = (await titles()).length;
+  await step('listings load within brief', async () => {
+    assert.ok(total > 0);
+    assert.equal(await page.textContent('#count'), String(total));
+    for (const p of await prices()) assert.ok(p > 0 && p <= 1_000_000, p);
+    const k = await kms(); for (const v of k) assert.ok(v <= 10, v);
+    assert.deepEqual(k, [...k].sort((a, b) => a - b));
+    assert.match(await page.getAttribute('#items li.card a', 'href'), /^https:\/\/www\.boligsiden\.dk\/adresse\//);
   });
-  await step('reject blank', async () => {
-    await page.fill('#title', '   '); await page.click('#submit');
-    assert.match(await page.textContent('#status'), /1–200 tegn/);
-    assert.equal((await titles()).length, 2);
+  await step('filter price + sort', async () => {
+    await page.selectOption('#maxPrice', '700000');
+    for (const p of await prices()) assert.ok(p <= 700000);
+    await page.selectOption('#sort', 'price');
+    const p = await prices(); assert.deepEqual(p, [...p].sort((a, b) => a - b));
+    await page.selectOption('#maxPrice', '1000000'); await page.selectOption('#sort', 'km');
   });
-  await step('edit', async () => {
-    await page.locator('li', { hasText: 'Pumpe' }).getByRole('button', { name: 'Ret' }).click();
-    await page.fill('#title', 'Pumpe 2'); await page.click('#submit');
-    assert.deepEqual(await titles(), ['Pumpe 2', 'Ventil']);
+  await step('radius filter', async () => {
+    await page.fill('#maxKm', '3');
+    assert.equal(await page.textContent('#kmOut'), '3 km');
+    for (const v of await kms()) assert.ok(v <= 3);
+    await page.fill('#maxKm', '10');
   });
-  await step('complete', async () => {
-    await page.locator('li', { hasText: 'Ventil' }).getByRole('button', { name: 'Færdig' }).click();
-    assert.equal(await page.textContent('#done'), '1');
-  });
-  await step('search', async () => {
-    await page.fill('#search', 'VENTIL'); assert.deepEqual(await titles(), ['Ventil']);
+  await step('empty state', async () => {
+    await page.fill('#search', 'findes-ikke-xyz');
+    assert.match(await page.locator('#items').innerText(), /Ingen huse matcher/);
     await page.fill('#search', '');
   });
+  const first = (await titles())[0];
+  await step('favourite + note', async () => {
+    const card = page.locator('li.card').first();
+    await card.getByRole('button', { name: /Favorit/ }).click();
+    await page.locator('li.card').first().locator('summary').click();
+    await page.locator('li.card').first().locator('textarea').fill('Ring til mægler');
+    await page.locator('li.card').first().getByRole('button', { name: 'Gem note' }).click();
+    assert.match(await page.textContent('#status'), /Note gemt/);
+    await page.check('#favOnly');
+    assert.deepEqual(await titles(), [first]);
+    await page.uncheck('#favOnly');
+  });
   await step('reload persistence', async () => {
-    await page.reload(); assert.deepEqual(await titles(), ['Pumpe 2', 'Ventil']);
-    assert.equal(await page.textContent('#done'), '1');
+    await page.reload(); await page.waitForSelector('#items li.card');
+    if (await page.isChecked('#favOnly')) await page.uncheck('#favOnly');
+    assert.equal(await page.locator('li.card[data-fav=true]').count(), 1);
+    assert.equal(await page.locator('li.card .note').first().textContent(), 'Ring til mægler');
   });
   let backup;
   await step('export', async () => {
     const [dl] = await Promise.all([page.waitForEvent('download'), page.click('#export')]);
     backup = join(tmp, `backup-${width}.json`); await dl.saveAs(backup);
     const data = JSON.parse(await readFile(backup, 'utf8'));
-    assert.equal(data.version, 1); assert.equal(data.items.length, 2);
+    assert.equal(data.version, 1); assert.equal(Object.keys(data.user).length, 1);
   });
-  await step('delete', async () => {
-    await page.locator('li', { hasText: 'Pumpe 2' }).getByRole('button', { name: 'Slet' }).click();
-    assert.deepEqual(await titles(), ['Ventil']);
+  await step('remove favourite', async () => {
+    await page.locator('li.card').first().getByRole('button', { name: /Favorit/ }).click();
+    assert.equal(await page.locator('li.card[data-fav=true]').count(), 0);
   });
   await step('import restores backup', async () => {
     await page.setInputFiles('#file', backup);
     await page.waitForFunction(() => document.getElementById('status').textContent.includes('importeret'));
-    assert.deepEqual(await titles(), ['Pumpe 2', 'Ventil']);
+    assert.equal(await page.locator('li.card[data-fav=true]').count(), 1);
   });
   await step('import rejects malformed file', async () => {
-    const bad = join(tmp, 'bad.json'); await writeFile(bad, '{"version":1,"items":[{"id":1}]}');
+    const bad = join(tmp, 'bad.json'); await writeFile(bad, '{"version":1,"user":{"x":{"fav":"ja"}}}');
     await page.setInputFiles('#file', bad);
     await page.waitForFunction(() => document.getElementById('status').textContent.includes('afvist'));
-    assert.equal((await titles()).length, 2);
+    assert.equal(await page.locator('li.card[data-fav=true]').count(), 1);
   });
   await step('accessibility (axe-core WCAG 2.1 AA)', async () => {
     assert.ok(axePath, 'axe-core missing: run npm ci');
@@ -101,12 +121,11 @@ async function run(width, height) {
     assert.deepEqual(v, []);
   });
   await step('no horizontal overflow', async () => {
-    await page.fill('#title', 'x'.repeat(200)); await page.click('#submit');
     const { sw, cw } = await page.evaluate(() => ({ sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth }));
     assert.ok(sw <= cw, `scrollWidth ${sw} > ${cw}`);
   });
   await step('touch targets >= 44px', async () => {
-    const small = await page.evaluate(() => [...document.querySelectorAll('button:not([hidden]),input:not([type=file])')]
+    const small = await page.evaluate(() => [...document.querySelectorAll('button:not([hidden]),input:not([type=file]):not([type=checkbox]),select,a.button,summary')]
       .map(e => e.getBoundingClientRect()).filter(r => r.width && (r.height < 44 || r.width < 44)).length);
     assert.equal(small, 0);
   });
@@ -115,8 +134,9 @@ async function run(width, height) {
     await page.reload(); // let the active worker control the page
     await context.setOffline(true);
     await page.reload();
-    assert.equal(await page.textContent('h1'), 'Mit arbejdsbord');
-    assert.equal((await titles()).length, 3);
+    assert.equal(await page.textContent('h1'), 'Huse ved Taulov');
+    await page.waitForSelector('#items li.card');
+    assert.equal((await titles()).length, total);
     await context.setOffline(false);
   });
   await step('no console errors', async () => assert.deepEqual(errors.filter(e => !/ERR_INTERNET_DISCONNECTED/.test(e)), []));

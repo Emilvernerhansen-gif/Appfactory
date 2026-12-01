@@ -1,0 +1,8 @@
+// Cloudflare Worker: static app from public/ + live /api/listings (worker/index.mjs).
+// Deploy command in Cloudflare: npx wrangler deploy
+{
+  "name": "appfactory",
+  "main": "worker/index.mjs",
+  "compatibility_date": "2026-11-01",
+  "assets": { "directory": "./public", "binding": "ASSETS" }
+}

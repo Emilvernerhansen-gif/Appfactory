@@ -1,6 +1,6 @@
-import { TYPES, validateDataset, filterSort, validateUser, setEntry, kr } from './listings.mjs';
+import { TYPES, validateDataset, filterSort, validateUser, setEntry, kr, isNew } from './listings.mjs';
 const $ = id => document.getElementById(id), KEY = 'taulovhuse.user.v1';
-let items = [], user = {}, storageOK = true;
+let items = [], user = {}, storageOK = true, since = '';
 const say = s => { $('status').textContent = s; };
 try { user = validateUser(JSON.parse(localStorage.getItem(KEY) || '{}')); } catch { storageOK = false; say('Favoritter kunne ikke læses. Importér en backup.'); }
 function save(next, replace = false) {
@@ -24,7 +24,7 @@ function card(x) {
   saveNote.addEventListener('click', () => { try { if (save(setEntry(user, x.id, { note: area.value }))) say('Note gemt.'); } catch (e) { say(e.message); } });
   const note = el('details', {}, el('summary', { textContent: u.note ? 'Note ✎' : 'Tilføj note' }), el('label', { htmlFor: area.id, textContent: `Note til ${x.address}` }), area, saveNote);
   li.append(el('div', { className: 'body' },
-    el('p', { className: 'price', textContent: kr(x.price) }),
+    el('p', { className: 'price', textContent: kr(x.price) }, ...(isNew(x, since) ? [' ', el('span', { className: 'badge', textContent: 'Ny' })] : [])),
     el('h2', { textContent: x.address }),
     el('p', { className: 'muted', textContent: `${x.zip} ${x.city} · ${TYPES[x.type]} · ${x.km.toLocaleString('da-DK')} km fra Taulov` }),
     el('p', { textContent: facts }),
@@ -49,9 +49,10 @@ async function load() {
     const res = await fetch('data/listings.json');
     if (!res.ok) throw Error('HTTP ' + res.status);
     const d = await res.json();
-    items = validateDataset(d);
+    items = validateDataset(d); since = typeof d.since === 'string' ? d.since : '';
+    const fresh = items.filter(x => isNew(x, since)).length;
     for (const t of new Set(items.map(x => x.type))) $('type').append(el('option', { value: t, textContent: TYPES[t] }));
-    $('meta').textContent = `${items.length} huse · data hentet ${new Date(d.fetchedAt).toLocaleDateString('da-DK', { day: 'numeric', month: 'long', year: 'numeric' })}`;
+    $('meta').textContent = `${items.length} huse · data hentet ${new Date(d.fetchedAt).toLocaleDateString('da-DK', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' })}${fresh ? ` · ${fresh} nye den seneste uge` : ''}`;
     say('');
   } catch (e) { say('Kunne ikke hente boligdata (' + e.message + '). Prøv igen når du er online.'); }
   render();

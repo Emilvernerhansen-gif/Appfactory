@@ -1,8 +1,9 @@
 // Refresh public/data/listings.json with houses <= 1.000.000 kr. within 10 km of Taulov.
 //   node scripts/fetch-listings.mjs            fetch live from Boligsiden's public search API
 //   node scripts/fetch-listings.mjs a.json ... build from saved API responses ({cases:[...]})
+// With NEW_LISTINGS_FILE set, listings not seen in the previous data are written there as Markdown.
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
-import { buildDataset, ZIP_CODES, MAX_PRICE } from '../public/listings.mjs';
+import { buildDataset, mergeSeen, newListingsMarkdown, ZIP_CODES, MAX_PRICE } from '../public/listings.mjs';
 
 const OUT = 'public/data/listings.json';
 const files = process.argv.slice(2);
@@ -23,7 +24,11 @@ if (files.length) {
   }
 }
 
+let prev = null;
+try { prev = JSON.parse(await readFile(OUT, 'utf8')); } catch {}
 const data = buildDataset(cases, new Date().toISOString());
+const fresh = mergeSeen(prev, data);
 await mkdir('public/data', { recursive: true });
 await writeFile(OUT, JSON.stringify(data, null, 1) + '\n');
-console.log(`${cases.length} annoncer læst, ${data.items.length} huse gemt i ${OUT}`);
+if (fresh.length && process.env.NEW_LISTINGS_FILE) await writeFile(process.env.NEW_LISTINGS_FILE, newListingsMarkdown(fresh));
+console.log(`${cases.length} annoncer læst, ${data.items.length} huse gemt i ${OUT}, ${fresh.length} nye`);

@@ -150,6 +150,18 @@ try {
   if (browser) {
     await run(360, 800);
     await run(412, 915);
+    // "Ny" badge for a listing first seen after the first fetch
+    const ctx = await browser.newContext({ serviceWorkers: 'block' }), page = await ctx.newPage();
+    await ctx.route('https://images.boligsiden.dk/**', r => r.abort());
+    await ctx.route('**/data/listings.json', async r => {
+      const d = await (await r.fetch()).json(); d.since = '2026-01-01T00:00:00Z';
+      d.items.forEach((x, i) => { x.firstSeen = i ? d.since : new Date().toISOString(); });
+      await r.fulfill({ json: d });
+    });
+    await page.goto(base); await page.waitForSelector('#items li.card');
+    try { assert.equal(await page.locator('.badge').count(), 1); assert.match(await page.textContent('#meta'), /1 nye den seneste uge/); passed++; }
+    catch (e) { failures++; console.log('FAIL new badge: ' + e.message); }
+    await ctx.close();
     console.log(failures ? `${failures} e2e check(s) failed, ${passed} passed` : `All ${passed} e2e checks passed (360px, 412px)`);
     process.exitCode = failures ? 1 : 0;
   }

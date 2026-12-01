@@ -1,0 +1,37 @@
+# Henter huse ved Taulov fra Boligsiden hver 2. time (dagtimer), committer data og opretter
+# et GitHub-issue ved nye huse, så ejeren får besked (mail / GitHub-appens push).
+name: Opdatér huse ved Taulov
+on:
+  schedule:
+    - cron: '17 5-21/2 * * *' # UTC, ca. kl. 6-22 dansk tid
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: write
+concurrency: update-listings
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Hent annoncer
+        run: NEW_LISTINGS_FILE="$RUNNER_TEMP/new.md" node scripts/fetch-listings.mjs
+      - name: Gem data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/data/listings.json
+          git diff --cached --quiet || { git commit -m "Opdatér huse ved Taulov" && git push; }
+      - name: Besked om nye huse
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          f="$RUNNER_TEMP/new.md"
+          [ -s "$f" ] || exit 0
+          n=$(grep -c '^- ' "$f")
+          { echo "Nye villaer/landbrug under 1.000.000 kr. inden for 10 km af Taulov:"; echo; cat "$f"; } > "$RUNNER_TEMP/body.md"
+          gh issue create --title "🏠 $n nye huse ved Taulov" --body-file "$RUNNER_TEMP/body.md"

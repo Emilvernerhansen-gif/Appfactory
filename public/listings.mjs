@@ -2,7 +2,7 @@
 export const CENTER = { name: 'Taulov', lat: 55.538146, lon: 9.610191 }; // GeoNames: Taulov, 7000 Fredericia
 export const MAX_KM = 10;
 export const MAX_PRICE = 1_000_000;
-export const TYPES = { villa: 'Villa', 'terraced house': 'Rækkehus', farm: 'Landejendom', 'hobby farm': 'Fritidslandbrug', 'holiday house': 'Fritidshus' };
+export const TYPES = { villa: 'Villa', farm: 'Landbrugsejendom', 'hobby farm': 'Landbrugsejendom (fritid)' };
 // Postal codes that touch the 10 km circle around Taulov; distance is filtered exactly afterwards.
 export const ZIP_CODES = [7000, 6000, 6040, 6051, 6052, 6092, 6093, 5500, 7080];
 
@@ -43,6 +43,20 @@ export function buildDataset(cases, fetchedAt) {
   items.sort((a, b) => a.km - b.km);
   return { version: 1, source: 'Boligsiden.dk', fetchedAt, center: CENTER, maxKm: MAX_KM, maxPrice: MAX_PRICE, items };
 }
+
+// Carry firstSeen over from the previous dataset and report listings that are new since then.
+export function mergeSeen(prev, data) {
+  const seen = new Map((prev?.items || []).map(x => [x.id, x.firstSeen || prev.fetchedAt]));
+  data.since = prev?.since || prev?.fetchedAt || data.fetchedAt;
+  for (const x of data.items) x.firstSeen = seen.get(x.id) || data.fetchedAt;
+  return prev ? data.items.filter(x => !seen.has(x.id)) : [];
+}
+
+export function newListingsMarkdown(items) {
+  return items.map(x => `- **${kr(x.price)}** – [${x.address}, ${x.zip} ${x.city}](${x.url}) · ${TYPES[x.type]}${x.area ? ` · ${x.area} m²` : ''} · ${String(x.km).replace('.', ',')} km fra Taulov`).join('\n') + '\n';
+}
+
+export const isNew = (x, since, now = Date.now()) => !!x.firstSeen && x.firstSeen > since && now - Date.parse(x.firstSeen) < 7 * 864e5;
 
 export function validateDataset(d) {
   if (!d || d.version !== 1 || !Array.isArray(d.items)) throw Error('Ugyldig boligdata');

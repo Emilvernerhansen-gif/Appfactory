@@ -1,6 +1,6 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { CENTER, distanceKm, normalize, buildDataset, validateDataset, filterSort, validateUser, setEntry } from '../public/listings.mjs';
+import { CENTER, distanceKm, normalize, buildDataset, validateDataset, filterSort, validateUser, setEntry, mergeSeen, newListingsMarkdown, isNew } from '../public/listings.mjs';
 const raw = (o = {}) => ({ caseID: 'c1', addressType: 'villa', priceCash: 795000, slugAddress: 'taulov-kirkevej-40-7000-fredericia', coordinates: { lat: 55.5405, lon: 9.611 },
   housingArea: 157, address: { roadName: 'Taulov Kirkevej', houseNumber: '40', zipCode: 7000, cityName: 'Fredericia' }, ...o });
 
@@ -13,11 +13,11 @@ test('normalize keeps a house within brief and builds Boligsiden link', () => {
   assert.equal(x.address, 'Taulov Kirkevej 40'); assert.equal(x.price, 795000); assert.ok(x.km < 1);
   assert.equal(x.url, 'https://www.boligsiden.dk/adresse/taulov-kirkevej-40-7000-fredericia');
 });
-test('normalize rejects price > 1.000.000, > 10 km, flats/plots and bad data', () => {
+test('normalize rejects price > 1.000.000, > 10 km, non-villa/landbrug and bad data', () => {
   assert.equal(normalize(raw({ priceCash: 1_000_001 })), null);
   assert.ok(normalize(raw({ priceCash: 1_000_000 })));
   assert.equal(normalize(raw({ coordinates: { lat: 55.49, lon: 9.47 } })), null); // Kolding west, ~10.4 km
-  for (const t of ['condo', 'cooperative', 'full year plot', 'villa apartment']) assert.equal(normalize(raw({ addressType: t })), null);
+  for (const t of ['condo', 'cooperative', 'full year plot', 'villa apartment', 'terraced house', 'holiday house']) assert.equal(normalize(raw({ addressType: t })), null);
   assert.equal(normalize(raw({ slugAddress: 'javascript:alert(1)' })), null);
   assert.equal(normalize(raw({ coordinates: {} })), null);
   assert.equal(normalize(null), null);
@@ -59,4 +59,22 @@ test('user data: set, clear and reject malformed backups', () => {
   assert.throws(() => validateUser([]));
   assert.throws(() => validateUser({ a: { fav: 'yes', note: '' } }));
   assert.throws(() => validateUser({ a: { fav: true, note: 'x'.repeat(1001) } }));
+});
+test('villa and landbrug are both kept', () => {
+  for (const t of ['villa', 'farm', 'hobby farm']) assert.ok(normalize(raw({ addressType: t })), t);
+});
+test('mergeSeen: first run reports nothing, later runs report only new IDs and keep firstSeen', () => {
+  const first = buildDataset([raw()], '2026-12-01T10:00:00Z');
+  assert.deepEqual(mergeSeen(null, first), []);
+  assert.equal(first.items[0].firstSeen, '2026-12-01T10:00:00Z');
+  const second = buildDataset([raw(), raw({ caseID: 'c2', slugAddress: 'ny-vej-1-7000-fredericia' })], '2026-12-02T10:00:00Z');
+  const fresh = mergeSeen(first, second);
+  assert.deepEqual(fresh.map(x => x.id), ['c2']);
+  assert.equal(second.items.find(x => x.id === 'c1').firstSeen, '2026-12-01T10:00:00Z');
+  assert.equal(second.since, '2026-12-01T10:00:00Z');
+  const md = newListingsMarkdown(fresh);
+  assert.match(md, /^- \*\*795\.000 kr\.\*\* – \[Taulov Kirkevej 40, 7000 Fredericia\]\(https:\/\/www\.boligsiden\.dk\/adresse\/ny-vej-1-7000-fredericia\)/);
+  assert.ok(isNew(fresh[0], second.since, Date.parse('2026-12-03T00:00:00Z')));
+  assert.ok(!isNew(fresh[0], second.since, Date.parse('2026-12-20T00:00:00Z')));
+  assert.ok(!isNew(second.items[0], second.since, Date.parse('2026-12-02T12:00:00Z')));
 });

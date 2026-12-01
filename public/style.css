@@ -16,3 +16,4 @@ details{margin-top:10px}summary{min-height:44px;display:flex;align-items:center;
 li.empty{background:#fff;border:1px dashed #849ba7;border-radius:16px;padding:18px}
 footer{font-size:.85rem;color:#465e6c;padding:0 4px}
 p,h1,h2{text-wrap:pretty}
+.badge{display:inline-block;vertical-align:middle;font-size:.8rem;font-weight:800;background:#b36a00;color:#fff;border-radius:999px;padding:2px 10px}

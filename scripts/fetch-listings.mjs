@@ -29,6 +29,7 @@ try { prev = JSON.parse(await readFile(OUT, 'utf8')); } catch {}
 const data = buildDataset(cases, new Date().toISOString());
 const fresh = mergeSeen(prev, data);
 await mkdir('public/data', { recursive: true });
-await writeFile(OUT, JSON.stringify(data, null, 1) + '\n');
+// Unchanged listings: keep the file as is, so the scheduled job makes no commit (and no new deploy).
+if (JSON.stringify(prev?.items) !== JSON.stringify(data.items)) await writeFile(OUT, JSON.stringify(data, null, 1) + '\n');
 if (fresh.length && process.env.NEW_LISTINGS_FILE) await writeFile(process.env.NEW_LISTINGS_FILE, newListingsMarkdown(fresh));
 console.log(`${cases.length} annoncer læst, ${data.items.length} huse gemt i ${OUT}, ${fresh.length} nye`);

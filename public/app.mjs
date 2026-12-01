@@ -52,7 +52,7 @@ async function load() {
     items = validateDataset(d); since = typeof d.since === 'string' ? d.since : '';
     const fresh = items.filter(x => isNew(x, since)).length;
     for (const t of new Set(items.map(x => x.type))) $('type').append(el('option', { value: t, textContent: TYPES[t] }));
-    $('meta').textContent = `${items.length} huse · data hentet ${new Date(d.fetchedAt).toLocaleDateString('da-DK', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' })}${fresh ? ` · ${fresh} nye den seneste uge` : ''}`;
+    $('meta').textContent = `${items.length} huse · senest ændret ${new Date(d.fetchedAt).toLocaleDateString('da-DK', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' })}${fresh ? ` · ${fresh} nye den seneste uge` : ''}`;
     say('');
   } catch (e) { say('Kunne ikke hente boligdata (' + e.message + '). Prøv igen når du er online.'); }
   render();

@@ -27,6 +27,10 @@ describe('lagring', () => {
     expect(() => importState('{"debts":"x"}')).toThrow('liste');
     expect(() => importState('{"debts":[5]}')).toThrow('Lån nr. 1');
   });
+  it('begrænser justeringer pr. lån', () => {
+    const s = parseState({ debts: [{ extraPayment: -5, rateChange: 99, lumpSum: '2000', lumpSumMonth: 0 }] });
+    expect(s.debts[0]).toMatchObject({ extraPayment: 0, rateChange: 50, lumpSum: 2000, lumpSumMonth: 1 });
+  });
   it('normaliserer og begrænser værdier', () => {
     const s = parseState({
       incomes: [{ name: 'Løn', amount: '1000', frequency: 'sjældent' }],
@@ -35,6 +39,8 @@ describe('lagring', () => {
     });
     expect(s.incomes[0]).toMatchObject({ amount: 1000, frequency: 'monthly', category: 'Andet' });
     expect(s.debts[0]).toMatchObject({ balance: 0, annualRate: 0, minPayment: 100 });
+    // gamle data uden justeringer får standardværdier
+    expect(s.debts[0]).toMatchObject({ extraPayment: 0, rateChange: 0, lumpSum: 0, lumpSumMonth: 1 });
     expect(s.params.surplusToDebtPercent).toBe(100);
     expect(s.params.strategy).toBe('avalanche');
     expect(s.params.startMonth).toMatch(/^\d{4}-\d{2}$/);

@@ -92,7 +92,7 @@
   {
     "id": 19,
     "task": "Datamodel: individuelle parametre pr. lån (ekstra afdrag, renteændring, engangsbeløb og måned) med validering og migrering af gemte data",
-    "done": false
+    "done": true
   },
   {
     "id": 20,

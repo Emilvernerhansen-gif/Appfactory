@@ -31,6 +31,10 @@ function parseDebt(v: unknown, i: number): Debt {
     annualRate: Math.max(0, numOr(v.annualRate, 0)),
     minPayment: Math.max(0, numOr(v.minPayment, 0)),
     monthlyFee: Math.max(0, numOr(v.monthlyFee, 0)),
+    extraPayment: Math.max(0, numOr(v.extraPayment, 0)),
+    rateChange: clamp(numOr(v.rateChange, 0), -50, 50),
+    lumpSum: Math.max(0, numOr(v.lumpSum, 0)),
+    lumpSumMonth: clamp(Math.round(numOr(v.lumpSumMonth, 1)), 1, 600),
   };
 }
 

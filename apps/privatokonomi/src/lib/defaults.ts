@@ -1,4 +1,4 @@
-import type { AppState, BudgetItem, Debt } from './types';
+import { NO_ADJUSTMENTS, type AppState, type BudgetItem, type Debt } from './types';
 
 let counter = 0;
 /** Genererer et unikt id. */
@@ -16,7 +16,7 @@ export function emptyBudgetItem(category = 'Andet'): BudgetItem {
 }
 
 export function emptyDebt(): Debt {
-  return { id: newId('d'), name: 'Nyt lån', balance: 0, annualRate: 0, minPayment: 0, monthlyFee: 0 };
+  return { id: newId('d'), name: 'Nyt lån', balance: 0, annualRate: 0, minPayment: 0, monthlyFee: 0, ...NO_ADJUSTMENTS };
 }
 
 export const EXPENSE_CATEGORIES = [
@@ -52,9 +52,9 @@ export function defaultState(): AppState {
       { id: 'e8', name: 'Fritid og diverse', amount: 1500, frequency: 'monthly', category: 'Fritid' },
     ],
     debts: [
-      { id: 'd1', name: 'Kreditkort', balance: 18000, annualRate: 21.9, minPayment: 900, monthlyFee: 0 },
-      { id: 'd2', name: 'Billån', balance: 85000, annualRate: 6.5, minPayment: 2100, monthlyFee: 25 },
-      { id: 'd3', name: 'SU-lån', balance: 120000, annualRate: 4, minPayment: 1100, monthlyFee: 0 },
+      { id: 'd1', name: 'Kreditkort', balance: 18000, annualRate: 21.9, minPayment: 900, monthlyFee: 0, ...NO_ADJUSTMENTS },
+      { id: 'd2', name: 'Billån', balance: 85000, annualRate: 6.5, minPayment: 2100, monthlyFee: 25, ...NO_ADJUSTMENTS },
+      { id: 'd3', name: 'SU-lån', balance: 120000, annualRate: 4, minPayment: 1100, monthlyFee: 0, ...NO_ADJUSTMENTS },
     ],
     savings: { balance: 15000, monthlyDeposit: 1000, addFreedPayments: true },
     params: {

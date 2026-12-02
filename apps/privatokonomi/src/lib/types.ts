@@ -30,6 +30,29 @@ export interface Debt {
   minPayment: number;
   /** Fast månedligt gebyr i kr. */
   monthlyFee: number;
+  /** Individuelt ekstra afdrag på netop dette lån, kr. pr. måned. */
+  extraPayment?: number;
+  /** Individuel renteændring for dette lån i procentpoint (kan være negativ). */
+  rateChange?: number;
+  /** Engangsindbetaling i kr., fx bonus eller feriepenge. */
+  lumpSum?: number;
+  /** Planens måned (1 = første måned), hvor engangsbeløbet indbetales. */
+  lumpSumMonth?: number;
+}
+
+/** De justerbare felter pr. lån. */
+export type DebtAdjustments = Required<Pick<Debt, 'extraPayment' | 'rateChange' | 'lumpSum' | 'lumpSumMonth'>>;
+
+export const NO_ADJUSTMENTS: DebtAdjustments = { extraPayment: 0, rateChange: 0, lumpSum: 0, lumpSumMonth: 1 };
+
+/** Lånets justeringer med standardværdier udfyldt. */
+export function adjustmentsOf(d: Debt): DebtAdjustments {
+  return {
+    extraPayment: d.extraPayment ?? 0,
+    rateChange: d.rateChange ?? 0,
+    lumpSum: d.lumpSum ?? 0,
+    lumpSumMonth: d.lumpSumMonth ?? 1,
+  };
 }
 
 /**

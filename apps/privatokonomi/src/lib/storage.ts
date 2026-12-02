@@ -3,6 +3,7 @@ import type { AppState, BudgetItem, Debt, Frequency, Strategy } from './types';
 import { FREQUENCY_LABELS, STRATEGY_LABELS } from './types';
 
 export const STORAGE_KEY = 'privatokonomi:v1';
+export const SAVED_AT_KEY = 'privatokonomi:savedAt';
 
 type Obj = Record<string, unknown>;
 const isObj = (v: unknown): v is Obj => typeof v === 'object' && v !== null && !Array.isArray(v);
@@ -106,10 +107,20 @@ export function loadState(storage: Storage | undefined = safeStorage()): AppStat
   }
 }
 
-export function saveState(state: AppState, storage: Storage | undefined = safeStorage()): boolean {
+/** Tidspunkt for seneste lokale ændring, 0 hvis ukendt. */
+export function loadSavedAt(storage: Storage | undefined = safeStorage()): number {
+  try {
+    return Number(storage?.getItem(SAVED_AT_KEY)) || 0;
+  } catch {
+    return 0;
+  }
+}
+
+export function saveState(state: AppState, storage: Storage | undefined = safeStorage(), savedAt = Date.now()): boolean {
   if (!storage) return false;
   try {
     storage.setItem(STORAGE_KEY, serializeState(state));
+    storage.setItem(SAVED_AT_KEY, String(savedAt));
     return true;
   } catch {
     return false;

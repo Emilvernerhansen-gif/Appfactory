@@ -36,7 +36,8 @@ export function SettingsPanel({ state, onReplace, onReset }: Props) {
     <section className="card">
       <h2>Data og indstillinger</h2>
       <p className="muted">
-        Dine data gemmes kun lokalt i din browser. Eksportér en sikkerhedskopi, hvis du vil flytte dem til en anden enhed.
+        Dine data gemmes automatisk på denne enhed. Åbner du appen via claude.ai, gemmes de også privat i din konto,
+        så de følger med til dine andre enheder. Eksportér en sikkerhedskopi, hvis du vil være helt sikker.
       </p>
       <div className="row gap">
         <button type="button" onClick={exportFile}>Eksportér JSON</button>

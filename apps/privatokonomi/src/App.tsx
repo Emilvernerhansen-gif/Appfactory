@@ -4,6 +4,7 @@ import { DebtPanel } from './components/DebtPanel';
 import { OverviewPanel } from './components/OverviewPanel';
 import { PayoffPanel } from './components/PayoffPanel';
 import { SavingsPanel } from './components/SavingsPanel';
+import { SaveStatus } from './components/SaveStatus';
 import { SettingsPanel } from './components/SettingsPanel';
 import { Tabs, type TabDef } from './components/Tabs';
 import { useFinance } from './hooks/useFinance';
@@ -21,7 +22,7 @@ const TABS: TabDef[] = [
 ];
 
 export default function App() {
-  const { state, update, replace, reset, plan } = useFinance();
+  const { state, update, replace, reset, plan, status } = useFinance();
   const [tab, setTab] = useState(TABS[0].id);
   const { theme, cycle } = useTheme();
 
@@ -31,6 +32,7 @@ export default function App() {
         <div>
           <h1>Privatøkonomi</h1>
           <p className="muted">Budget, gæld og afvikling – med justerbare parametre</p>
+          <SaveStatus status={status} />
         </div>
         <button type="button" className="theme-toggle" onClick={cycle} aria-label="Skift tema">
           {THEME_LABELS[theme]}

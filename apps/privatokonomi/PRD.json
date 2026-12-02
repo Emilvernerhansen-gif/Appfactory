@@ -107,7 +107,7 @@
   {
     "id": 22,
     "task": "Lagring: gem i brugerens claude.ai-konto (artifact db) med lokal backup og synlig gem-status",
-    "done": false
+    "done": true
   },
   {
     "id": 23,

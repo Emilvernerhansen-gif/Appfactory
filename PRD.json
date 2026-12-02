@@ -37,7 +37,7 @@
   {
     "id": 8,
     "task": "Lagring: gem/indlæs state i localStorage, eksport/import af JSON med validering og tests",
-    "done": false
+    "done": true
   },
   {
     "id": 9,

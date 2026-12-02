@@ -62,7 +62,7 @@
   {
     "id": 13,
     "task": "UI: afviklingsplan med graf (SVG), gældfri-dato, samlede renter og månedstabel",
-    "done": false
+    "done": true
   },
   {
     "id": 14,

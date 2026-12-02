@@ -24,7 +24,7 @@ export function DebtPanel({ state, plan, update }: Props) {
     setDebts(next);
   };
   const totalBalance = state.debts.reduce((s, d) => s + d.balance, 0);
-  const totalInterestNow = state.debts.reduce((s, d) => s + interestFor(d.balance, Math.max(0, d.annualRate + adj)), 0);
+  const totalInterestNow = state.debts.reduce((s, d) => s + interestFor(d.balance, Math.max(0, d.annualRate + adj + (d.rateChange ?? 0))), 0);
 
   return (
     <div className="stack">
@@ -39,7 +39,7 @@ export function DebtPanel({ state, plan, update }: Props) {
         {state.debts.length === 0 && <p className="muted">Ingen gæld registreret. 🎉</p>}
         <div className="debt-list">
           {state.debts.map((d, i) => {
-            const rate = Math.max(0, d.annualRate + adj);
+            const rate = Math.max(0, d.annualRate + adj + (d.rateChange ?? 0));
             const alone = monthsToPayoff(d.balance, rate, d.minPayment);
             const interest = interestFor(d.balance, rate);
             const covers = d.balance <= 0 || d.minPayment > interest;

@@ -20,10 +20,10 @@ export function ParametersPanel({ state, plan, update, section }: Props) {
 
   return (
     <section className="card params">
-      <h2>{section === 'debt' ? 'Parametre for afvikling' : 'Parametre for opsparing'}</h2>
+      <h2>{section === 'debt' ? 'Fælles indstillinger for alle lån' : 'Parametre for opsparing'}</h2>
       {section === 'debt' && (
       <fieldset>
-        <Slider label="Fast ekstra afdrag" value={p.extraPayment} min={0} max={Math.max(10000, Math.ceil(surplus / 500) * 500)} step={100} suffix="kr./md." onChange={(v) => setP({ extraPayment: Math.max(0, v) })} />
+        <Slider label="Fælles ekstra afdrag" value={p.extraPayment} min={0} max={Math.max(10000, Math.ceil(surplus / 500) * 500)} step={100} suffix="kr./md." onChange={(v) => setP({ extraPayment: Math.max(0, v) })} />
         <Slider
           label="Andel af overskud til gæld"
           value={p.surplusToDebtPercent}
@@ -42,9 +42,9 @@ export function ParametersPanel({ state, plan, update, section }: Props) {
         </label>
         <label className="check">
           <input type="checkbox" checked={p.rollover} onChange={(e) => setP({ rollover: e.target.checked })} />
-          Rul frigivne ydelser videre til næste lån (sneboldeffekt)
+          Når et lån er betalt, går dets ydelse videre til de næste lån
         </label>
-        <Slider label="Renteændring" value={p.rateAdjustment} min={-5} max={10} step={0.25} suffix="%-point" hint="Test hvad der sker, hvis renten stiger eller falder" onChange={(v) => setP({ rateAdjustment: Math.min(50, Math.max(-50, v)) })} />
+        <Slider label="Renteændring for alle lån" value={p.rateAdjustment} min={-5} max={10} step={0.25} suffix="%-point" hint="Test hvad der sker, hvis renten stiger eller falder" onChange={(v) => setP({ rateAdjustment: Math.min(50, Math.max(-50, v)) })} />
         <label className="field">
           Startmåned
           <input type="month" aria-label="Startmåned" value={p.startMonth} onChange={(e) => e.target.value && setP({ startMonth: e.target.value })} />

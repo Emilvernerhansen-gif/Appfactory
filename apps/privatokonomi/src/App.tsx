@@ -41,7 +41,7 @@ export default function App() {
         {tab === 'overview' && <OverviewPanel state={state} plan={plan} onNavigate={setTab} />}
         {tab === 'budget' && <BudgetPanel state={state} plan={plan} update={update} />}
         {tab === 'debt' && <DebtPanel state={state} plan={plan} update={update} />}
-        {tab === 'payoff' && <PayoffPanel state={state} plan={plan} update={update} />}
+        {tab === 'payoff' && <PayoffPanel state={state} plan={plan} update={update} onNavigate={setTab} />}
         {tab === 'savings' && <SavingsPanel state={state} plan={plan} update={update} />}
         {tab === 'settings' && <SettingsPanel state={state} onReplace={replace} onReset={reset} />}
       </main>

@@ -15,5 +15,6 @@ Kort, maskinlæsbar overlevering til en ny session. `npm run status` viser branc
 - ECC-plugin blev tilføjet (PR #3) og fjernet igen: blev ikke indlæst i cloud-session og overlapper superpowers (72 agenter/328 skills).
 
 ## Næste
-- Efter merge/deploy: verificér `/api/listings` live (CPU-grænse på Workers Free ved store søgninger; ved fejl 1102 sænk MAX_PAGES/PER_PAGE i `public/search.mjs`).
+- `/api/listings` verificeret live 2. dec. 2026 (lille søgning: 18 huse; stor søgning 7 postnr. + by: 200 OK, 1393 hits, afkortet). Ved fejl 1102 (CPU) sænk MAX_PAGES/PER_PAGE i `public/search.mjs`.
+- Cloudflare preview-builds af andre branches fejler (fejlede også før Worker-koden); tjek "Preview command" i Cloudflare.
 - Mulige forbedringer: notifikationer pr. søgeprofil (kræver profiler i repo), kort-visning, prisfald-markering.

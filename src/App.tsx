@@ -1,12 +1,16 @@
 import { useState } from 'react';
+import { BudgetPanel } from './components/BudgetPanel';
 import { SettingsPanel } from './components/SettingsPanel';
 import { Tabs, type TabDef } from './components/Tabs';
 import { useFinance } from './hooks/useFinance';
 
-const TABS: TabDef[] = [{ id: 'settings', label: 'Indstillinger' }];
+const TABS: TabDef[] = [
+  { id: 'budget', label: 'Budget' },
+  { id: 'settings', label: 'Indstillinger' },
+];
 
 export default function App() {
-  const { state, replace, reset } = useFinance();
+  const { state, update, replace, reset, plan } = useFinance();
   const [tab, setTab] = useState(TABS[0].id);
 
   return (
@@ -17,6 +21,7 @@ export default function App() {
       </header>
       <Tabs tabs={TABS} active={tab} onChange={setTab} />
       <main>
+        {tab === 'budget' && <BudgetPanel state={state} plan={plan} update={update} />}
         {tab === 'settings' && <SettingsPanel state={state} onReplace={replace} onReset={reset} />}
       </main>
     </div>

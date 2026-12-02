@@ -47,7 +47,7 @@
   {
     "id": 10,
     "task": "UI: budget-editor for indtægter og udgifter (tilføj/redigér/slet, frekvens, kategori)",
-    "done": false
+    "done": true
   },
   {
     "id": 11,

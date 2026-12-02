@@ -20,7 +20,7 @@ export function PayoffPanel({ state, plan, update }: Props) {
   const debtFree = r.feasible ? formatMonth(addMonths(state.params.startMonth, Math.max(0, r.months - 1))) : 'Aldrig';
   return (
     <div className="layout-side">
-      <ParametersPanel state={state} plan={plan} update={update} />
+      <ParametersPanel state={state} plan={plan} update={update} section="debt" />
       <div className="stack">
         <section className="card">
           <h2>Afviklingsplan</h2>

@@ -8,9 +8,11 @@ interface Props {
   state: AppState;
   plan: Plan;
   update: Updater;
+  /** Hvilke parametre der vises: gældsafvikling eller opsparing. */
+  section: 'debt' | 'savings';
 }
 
-export function ParametersPanel({ state, plan, update }: Props) {
+export function ParametersPanel({ state, plan, update, section }: Props) {
   const p = state.params;
   const setP = (patch: Partial<Parameters>) => update((d) => ({ ...d, params: { ...d.params, ...patch } }));
   const setS = (patch: Partial<Savings>) => update((d) => ({ ...d, savings: { ...d.savings, ...patch } }));
@@ -18,9 +20,9 @@ export function ParametersPanel({ state, plan, update }: Props) {
 
   return (
     <section className="card params">
-      <h2>Parametre</h2>
+      <h2>{section === 'debt' ? 'Parametre for afvikling' : 'Parametre for opsparing'}</h2>
+      {section === 'debt' && (
       <fieldset>
-        <legend>Afvikling af gæld</legend>
         <Slider label="Fast ekstra afdrag" value={p.extraPayment} min={0} max={Math.max(10000, Math.ceil(surplus / 500) * 500)} step={100} suffix="kr./md." onChange={(v) => setP({ extraPayment: Math.max(0, v) })} />
         <Slider
           label="Andel af overskud til gæld"
@@ -48,8 +50,9 @@ export function ParametersPanel({ state, plan, update }: Props) {
           <input type="month" aria-label="Startmåned" value={p.startMonth} onChange={(e) => e.target.value && setP({ startMonth: e.target.value })} />
         </label>
       </fieldset>
+      )}
+      {section === 'savings' && (
       <fieldset>
-        <legend>Opsparing og prognose</legend>
         <Slider label="Nuværende opsparing" value={state.savings.balance} min={0} max={Math.max(500000, state.savings.balance)} step={1000} suffix="kr." onChange={(v) => setS({ balance: Math.max(0, v) })} />
         <Slider label="Månedlig opsparing" value={state.savings.monthlyDeposit} min={0} max={20000} step={100} suffix="kr./md." onChange={(v) => setS({ monthlyDeposit: Math.max(0, v) })} />
         <label className="check">
@@ -60,6 +63,7 @@ export function ParametersPanel({ state, plan, update }: Props) {
         <Slider label="Inflation" value={p.inflation} min={0} max={10} step={0.25} suffix="% p.a." onChange={(v) => setP({ inflation: Math.min(50, Math.max(-10, v)) })} />
         <Slider label="Horisont" value={p.horizonYears} min={1} max={40} step={1} suffix="år" onChange={(v) => setP({ horizonYears: Math.min(50, Math.max(1, Math.round(v))) })} />
       </fieldset>
+      )}
     </section>
   );
 }

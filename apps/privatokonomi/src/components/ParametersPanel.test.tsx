@@ -17,3 +17,17 @@ describe('parametre', () => {
     expect(saved.params.strategy).toBe('snowball');
   });
 });
+
+describe('parametre pr. fane', () => {
+  beforeEach(() => localStorage.clear());
+  it('Afvikling viser kun gældsparametre, Opsparing kun opsparingsparametre', () => {
+    render(<App />);
+    fireEvent.click(screen.getByRole('tab', { name: 'Afvikling' }));
+    expect(screen.queryByLabelText('Fast ekstra afdrag')).not.toBeNull();
+    expect(screen.queryByLabelText('Månedlig opsparing')).toBeNull();
+    fireEvent.click(screen.getByRole('tab', { name: 'Opsparing' }));
+    expect(screen.queryByLabelText('Månedlig opsparing')).not.toBeNull();
+    expect(screen.queryByLabelText('Fast ekstra afdrag')).toBeNull();
+    expect(screen.queryByLabelText('Strategi')).toBeNull();
+  });
+});

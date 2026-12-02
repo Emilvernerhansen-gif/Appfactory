@@ -23,7 +23,7 @@ export function SavingsPanel({ state, plan, update }: Props) {
 
   return (
     <div className="layout-side">
-      <ParametersPanel state={state} plan={plan} update={update} />
+      <ParametersPanel state={state} plan={plan} update={update} section="savings" />
       <div className="stack">
         <section className="card">
           <h2>Opsparing om {state.params.horizonYears} år</h2>

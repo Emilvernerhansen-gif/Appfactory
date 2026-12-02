@@ -52,7 +52,7 @@
   {
     "id": 11,
     "task": "UI: gælds-editor (navn, restgæld, rente, minimumsydelse, gebyr)",
-    "done": false
+    "done": true
   },
   {
     "id": 12,

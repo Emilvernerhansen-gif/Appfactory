@@ -1,0 +1,87 @@
+[
+  {
+    "id": 1,
+    "task": "Projektopsætning: Vite + React + TypeScript + Vitest, .gitignore, scripts (dev/build/test)",
+    "done": true
+  },
+  {
+    "id": 2,
+    "task": "Datamodel: typer for indtægter, udgifter, gæld, opsparing og justerbare parametre + standarddata",
+    "done": true
+  },
+  {
+    "id": 3,
+    "task": "Formatering: danske kroner, procenter og måneder (dk-locale) med tests",
+    "done": true
+  },
+  {
+    "id": 4,
+    "task": "Budgetberegning: månedlige indtægter/udgifter, frekvensomregning, rådighedsbeløb, kategorisummer med tests",
+    "done": true
+  },
+  {
+    "id": 5,
+    "task": "Lånematematik: annuitetsydelse, restgæld, løbetid ved given ydelse med tests",
+    "done": true
+  },
+  {
+    "id": 6,
+    "task": "Afviklingsmotor: simulering af flere lån måned for måned med ekstra afdrag, sneboldeffekt og strategier (lavine/snebold/rækkefølge) med tests",
+    "done": true
+  },
+  {
+    "id": 7,
+    "task": "Opsparingsprognose: renters rente, månedligt indskud, inflationsjusteret værdi med tests",
+    "done": true
+  },
+  {
+    "id": 8,
+    "task": "Lagring: gem/indlæs state i localStorage, eksport/import af JSON med validering og tests",
+    "done": true
+  },
+  {
+    "id": 9,
+    "task": "UI: app-skal med faneblade (Oversigt, Budget, Gæld, Afvikling, Opsparing, Indstillinger) og state-hook",
+    "done": true
+  },
+  {
+    "id": 10,
+    "task": "UI: budget-editor for indtægter og udgifter (tilføj/redigér/slet, frekvens, kategori)",
+    "done": true
+  },
+  {
+    "id": 11,
+    "task": "UI: gælds-editor (navn, restgæld, rente, minimumsydelse, gebyr)",
+    "done": true
+  },
+  {
+    "id": 12,
+    "task": "UI: parameterpanel med skydere (ekstra afdrag, strategi, renteændring, inflation, opsparingsrente, andel af overskud til gæld)",
+    "done": true
+  },
+  {
+    "id": 13,
+    "task": "UI: afviklingsplan med graf (SVG), gældfri-dato, samlede renter og månedstabel",
+    "done": true
+  },
+  {
+    "id": 14,
+    "task": "UI: strategisammenligning (lavine vs. snebold vs. kun minimum) og opsparingsgraf",
+    "done": true
+  },
+  {
+    "id": 15,
+    "task": "UI: oversigt/dashboard med nøgletal og advarsler (negativt rådighedsbeløb, ydelse dækker ikke renter)",
+    "done": true
+  },
+  {
+    "id": 16,
+    "task": "Styling: responsivt layout, lys/mørk tilstand",
+    "done": true
+  },
+  {
+    "id": 17,
+    "task": "README på dansk, endelig build + test-verifikation",
+    "done": true
+  }
+]

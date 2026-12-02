@@ -27,7 +27,7 @@
   {
     "id": 6,
     "task": "Afviklingsmotor: simulering af flere lån måned for måned med ekstra afdrag, sneboldeffekt og strategier (lavine/snebold/rækkefølge) med tests",
-    "done": false
+    "done": true
   },
   {
     "id": 7,

@@ -42,7 +42,7 @@
   {
     "id": 9,
     "task": "UI: app-skal med faneblade (Oversigt, Budget, Gæld, Afvikling, Opsparing, Indstillinger) og state-hook",
-    "done": false
+    "done": true
   },
   {
     "id": 10,

@@ -10,8 +10,10 @@ Kort, maskinlæsbar overlevering til en ny session. `npm run status` viser branc
 - `npm run scan-skill -- <sti|url>`: NVIDIA SkillSpector-scanning før installation af skills (bruges af `/upgrade-stack`; dommen er støjende, HIGH-fund vurderes manuelt).
 - Claude Code + Codex på Windows-laptoppen (`docs/CODEX.md`); `/codex:review --base main` før merge.
 - Ugentligt planlagt tjek mandag 7:36 (rapport, ændrer intet).
+- App 2: "Privatøkonomi" i `apps/privatokonomi/` (Vite/React/TS) på branch `claude/privatokonomi` — budget, gæld med justeringer pr. lån (ekstra afdrag, renteændring, engangsbeløb), afviklingsplan, opsparing med buffer. Gemmer lokalt + i brugerens claude.ai-konto (artifact `db`, `data/users/<id>/privatokonomi`) når den åbnes via artifact-linket https://claude.ai/artifact/QoyWND3JqGi1J9meLuwJjt. Test: `cd apps/privatokonomi && npm ci && npm test && npm run build`. Opgaveliste: `apps/privatokonomi/PRD.json`.
 - ECC-plugin blev tilføjet (PR #3) og fjernet igen: blev ikke indlæst i cloud-session og overlapper superpowers (72 agenter/328 skills).
 
 ## Næste
+- Privatøkonomi: brugeren afprøver artifact-linket på telefonen (gem i konto bekræftes ved at åbne på to enheder); evt. offline-PWA når appen hostes.
 - Merge til `main` (kræver godkendelse), kør workflowet manuelt én gang (Actions → "Opdatér huse ved Taulov" → Run workflow) og bekræft at Boligsiden svarer fra GitHub; slå GitHub-appens push-notifikationer til for issues.
 - Hosting af appen (så telefonen får nye data) kræver godkendelse: `/publish-app`.

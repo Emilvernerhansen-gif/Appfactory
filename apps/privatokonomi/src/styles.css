@@ -68,7 +68,7 @@ h2 { font-size: 1.1rem; }
 .layout-side > .params { position: sticky; top: 12px; }
 @media (max-width: 900px) {
   .layout-side { grid-template-columns: 1fr; }
-  .layout-side > .params { position: static; }
+  .layout-side > .params { position: static; order: 2; }
 }
 
 .row { display: flex; align-items: center; gap: 6px; }
@@ -190,3 +190,7 @@ details.advanced .card { border: none; padding: 0; }
 }
 .progress { height: 10px; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; margin: 4px 0 8px; }
 .progress > span { display: block; height: 100%; background: var(--accent); }
+@media (max-width: 560px) {
+  .tabs { display: grid; grid-template-columns: repeat(3, 1fr); overflow: visible; }
+  .tab { padding: 10px 4px; }
+}

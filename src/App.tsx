@@ -7,6 +7,9 @@ import { SavingsPanel } from './components/SavingsPanel';
 import { SettingsPanel } from './components/SettingsPanel';
 import { Tabs, type TabDef } from './components/Tabs';
 import { useFinance } from './hooks/useFinance';
+import { useTheme } from './hooks/useTheme';
+
+const THEME_LABELS = { auto: '🌓 Automatisk', light: '☀️ Lys', dark: '🌙 Mørk' } as const;
 
 const TABS: TabDef[] = [
   { id: 'overview', label: 'Oversigt' },
@@ -20,12 +23,18 @@ const TABS: TabDef[] = [
 export default function App() {
   const { state, update, replace, reset, plan } = useFinance();
   const [tab, setTab] = useState(TABS[0].id);
+  const { theme, cycle } = useTheme();
 
   return (
     <div className="app">
       <header className="header">
-        <h1>Privatøkonomi</h1>
-        <p className="muted">Budget, gæld og afvikling – med justerbare parametre</p>
+        <div>
+          <h1>Privatøkonomi</h1>
+          <p className="muted">Budget, gæld og afvikling – med justerbare parametre</p>
+        </div>
+        <button type="button" className="theme-toggle" onClick={cycle} aria-label="Skift tema">
+          {THEME_LABELS[theme]}
+        </button>
       </header>
       <Tabs tabs={TABS} active={tab} onChange={setTab} />
       <main>

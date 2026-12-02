@@ -57,7 +57,7 @@ export function LineChart({ series, xLabel, height = 260, stacked = false, title
           </g>
         ))}
         {xIdx.map((i) => (
-          <text key={i} x={x(i)} y={H - 8} textAnchor="middle" className="axis">{xLabel(i)}</text>
+          <text key={i} x={x(i)} y={H - 8} textAnchor={i === n - 1 && n > 1 ? 'end' : 'middle'} className="axis">{xLabel(i)}</text>
         ))}
         {layers.map((vals, si) => {
           const s = series[si];

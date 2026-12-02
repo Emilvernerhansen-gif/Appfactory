@@ -72,7 +72,7 @@
   {
     "id": 15,
     "task": "UI: oversigt/dashboard med nøgletal og advarsler (negativt rådighedsbeløb, ydelse dækker ikke renter)",
-    "done": false
+    "done": true
   },
   {
     "id": 16,

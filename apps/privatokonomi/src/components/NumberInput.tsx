@@ -43,10 +43,22 @@ function format(v: number): string {
   return Number.isFinite(v) ? String(v).replace('.', ',') : '';
 }
 
+/**
+ * Tolker et tal skrevet på dansk eller med punktum som decimaltegn.
+ * "1.234,5" -> 1234.5, "7,5" -> 7.5, "7.5" -> 7.5, "1.234" -> 1234, "12.345.678" -> 12345678.
+ */
 export function parse(t: string): number | null {
-  const cleaned = t.replace(/\s/g, '').replace(/\./g, '').replace(',', '.');
-  if (cleaned === '' || cleaned === '-') return null;
-  const n = Number(cleaned);
+  let s = t.replace(/[\s\u00a0]/g, '').replace(/kr\.?$/i, '').replace(/%$/, '');
+  if (s === '' || s === '-' || s === ',' || s === '.') return null;
+  if (s.includes(',')) {
+    // Komma er decimaltegn; punktummer er tusindtalsseparatorer
+    s = s.replace(/\./g, '').replace(',', '.');
+  } else if (/^-?\d{1,3}(\.\d{3})+$/.test(s)) {
+    // Kun tusindtalsgrupper, fx 1.234 eller 12.345.678
+    s = s.replace(/\./g, '');
+  }
+  if (!/^-?\d*\.?\d*$/.test(s)) return null;
+  const n = Number(s);
   return Number.isFinite(n) ? n : null;
 }
 

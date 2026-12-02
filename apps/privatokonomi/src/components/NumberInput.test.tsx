@@ -8,6 +8,15 @@ describe('NumberInput', () => {
     expect(parse('')).toBeNull();
     expect(parse('abc')).toBeNull();
     expect(parse('-')).toBeNull();
+    expect(parse('7.5')).toBe(7.5);
+    expect(parse('21.9')).toBe(21.9);
+    expect(parse('0.25')).toBe(0.25);
+    expect(parse('1.234')).toBe(1234);
+    expect(parse('12.345.678')).toBe(12345678);
+    expect(parse('1 500 kr.')).toBe(1500);
+    expect(parse('-2,5')).toBe(-2.5);
+    expect(parse('1,2,3')).toBeNull();
+    expect(parse('5%')).toBe(5);
   });
   it('sender gyldige tal videre og begrænser', () => {
     const fn = vi.fn();

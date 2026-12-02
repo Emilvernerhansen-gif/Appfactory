@@ -83,5 +83,45 @@
     "id": 17,
     "task": "README på dansk, endelig build + test-verifikation",
     "done": true
+  },
+  {
+    "id": 18,
+    "task": "Fejlrettelse: talfelt tolker punktum som decimaltegn (Android-tastatur) og tusindtalsseparator korrekt",
+    "done": true
+  },
+  {
+    "id": 19,
+    "task": "Datamodel: individuelle parametre pr. lån (ekstra afdrag, renteændring, engangsbeløb og måned) med validering og migrering af gemte data",
+    "done": false
+  },
+  {
+    "id": 20,
+    "task": "Afviklingsmotor og plan: brug parametre pr. lån, 'kun minimum' uden justeringer, rådighedsbeløb fratrækker alle ekstra afdrag",
+    "done": false
+  },
+  {
+    "id": 21,
+    "task": "UI: enklere Afvikling – ét kort pr. lån med egne skydere og resultat; fælles indstillinger under 'Avanceret'",
+    "done": false
+  },
+  {
+    "id": 22,
+    "task": "Lagring: gem i brugerens claude.ai-konto (artifact db) med lokal backup og synlig gem-status",
+    "done": false
+  },
+  {
+    "id": 23,
+    "task": "Design: DESIGN.md, kontrast >= 7:1, ingen emojis, klikflader >= 44px, nøgletal som liste i stedet for KPI-bokse",
+    "done": false
+  },
+  {
+    "id": 24,
+    "task": "Tilføjelse: bufferopsparing (antal måneders udgifter) med mål og forventet dato",
+    "done": false
+  },
+  {
+    "id": 25,
+    "task": "Browser-QA 360/390px, genudgivelse af link, STATUS.md og push",
+    "done": false
   }
 ]

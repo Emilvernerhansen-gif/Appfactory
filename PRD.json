@@ -12,7 +12,7 @@
   {
     "id": 3,
     "task": "Formatering: danske kroner, procenter og måneder (dk-locale) med tests",
-    "done": false
+    "done": true
   },
   {
     "id": 4,

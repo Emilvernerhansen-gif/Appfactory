@@ -46,9 +46,9 @@ export function SavingsPanel({ state, plan, update }: Props) {
           <LineChart
             title="Opsparingens udvikling"
             series={[
-              { name: 'Saldo', color: '#059669', values: [start, ...rows.map((r) => r.balance)] },
-              { name: 'Købekraft (inflationsjusteret)', color: '#7c3aed', values: [start, ...rows.map((r) => r.realBalance)], dashed: true },
-              { name: 'Indskudt', color: '#94a3b8', values: [start, ...rows.map((r) => r.deposited)] },
+              { name: 'Saldo', color: '#2f6b3a', values: [start, ...rows.map((r) => r.balance)] },
+              { name: 'Købekraft (inflationsjusteret)', color: '#8a5a00', values: [start, ...rows.map((r) => r.realBalance)], dashed: true },
+              { name: 'Indskudt', color: '#6b7280', values: [start, ...rows.map((r) => r.deposited)] },
             ]}
             xLabel={(i) => formatMonth(addMonths(state.params.startMonth, i))}
           />
@@ -57,7 +57,7 @@ export function SavingsPanel({ state, plan, update }: Props) {
           <h2>Nettoformue (opsparing minus gæld)</h2>
           <LineChart
             title="Nettoformue over tid"
-            series={[{ name: 'Nettoformue', color: '#2563eb', values: [start - plan.payoff.startBalance, ...netWorth] }]}
+            series={[{ name: 'Nettoformue', color: '#1f4e79', values: [start - plan.payoff.startBalance, ...netWorth] }]}
             xLabel={(i) => formatMonth(addMonths(state.params.startMonth, i))}
           />
         </section>

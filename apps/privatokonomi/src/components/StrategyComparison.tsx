@@ -7,7 +7,7 @@ interface Props {
   startMonth: string;
 }
 
-const COLORS: Record<Comparison['key'], string> = { avalanche: '#2563eb', snowball: '#059669', minimum: '#e11d48' };
+const COLORS: Record<Comparison['key'], string> = { avalanche: '#1f4e79', snowball: '#2f6b3a', minimum: '#a4262c' };
 
 export function StrategyComparison({ comparison, startMonth }: Props) {
   const minimum = comparison.find((c) => c.key === 'minimum')?.result;

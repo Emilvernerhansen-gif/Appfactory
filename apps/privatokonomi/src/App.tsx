@@ -10,7 +10,7 @@ import { Tabs, type TabDef } from './components/Tabs';
 import { useFinance } from './hooks/useFinance';
 import { useTheme } from './hooks/useTheme';
 
-const THEME_LABELS = { auto: '🌓 Automatisk', light: '☀️ Lys', dark: '🌙 Mørk' } as const;
+const THEME_LABELS = { auto: 'Tema: automatisk', light: 'Tema: lyst', dark: 'Tema: mørkt' } as const;
 
 const TABS: TabDef[] = [
   { id: 'overview', label: 'Oversigt' },

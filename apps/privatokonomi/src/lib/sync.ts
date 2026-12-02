@@ -80,6 +80,12 @@ interface DbApi { doc(path: string): DocRef }
 interface UserApi { id(): Promise<string | null> }
 interface ClaudeRuntime { use(name: string): Promise<unknown> }
 
+/** Kører appen i claude.ai's visning (hvor lager i kontoen kan være tilgængeligt)? */
+export function hasClaudeRuntime(): boolean {
+  const runtime = (globalThis as unknown as { claude?: ClaudeRuntime }).claude;
+  return !!runtime && typeof runtime.use === 'function';
+}
+
 /** Forbinder til brugerens private dokument i claude.ai, eller null hvis det ikke er muligt. */
 export async function connectClaudeStore(): Promise<RemoteStore | null> {
   const runtime = (globalThis as unknown as { claude?: ClaudeRuntime }).claude;

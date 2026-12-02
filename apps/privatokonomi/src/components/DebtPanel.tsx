@@ -36,7 +36,7 @@ export function DebtPanel({ state, plan, update }: Props) {
         {adj !== 0 && (
           <p className="muted">Renterne er justeret med {adj > 0 ? '+' : ''}{formatPct(adj)}-point i beregningerne.</p>
         )}
-        {state.debts.length === 0 && <p className="muted">Ingen gæld registreret. 🎉</p>}
+        {state.debts.length === 0 && <p className="muted">Ingen gæld registreret.</p>}
         <div className="debt-list">
           {state.debts.map((d, i) => {
             const rate = Math.max(0, d.annualRate + adj + (d.rateChange ?? 0));

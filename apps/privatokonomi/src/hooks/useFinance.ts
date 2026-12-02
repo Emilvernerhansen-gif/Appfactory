@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { defaultState } from '../lib/defaults';
 import { buildPlan } from '../lib/plan';
 import { loadSavedAt, loadState, saveState } from '../lib/storage';
-import { connectClaudeStore, createSaver, pickNewest, type RemoteStore, type SyncStatus } from '../lib/sync';
+import { connectClaudeStore, createSaver, hasClaudeRuntime, pickNewest, type RemoteStore, type SyncStatus } from '../lib/sync';
 import type { AppState } from '../lib/types';
 
 export type Updater = (fn: (draft: AppState) => AppState) => void;
@@ -23,6 +23,7 @@ export function useFinance(connect: () => Promise<RemoteStore | null> = connectC
 
   // Forbind én gang ved opstart
   useEffect(() => {
+    if (connectRef.current === connectClaudeStore && !hasClaudeRuntime()) return;
     let cancelled = false;
     setStatus({ kind: 'connecting' });
     connectRef.current()

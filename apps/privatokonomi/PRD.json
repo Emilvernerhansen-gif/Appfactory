@@ -112,7 +112,7 @@
   {
     "id": 23,
     "task": "Design: DESIGN.md, kontrast >= 7:1, ingen emojis, klikflader >= 44px, nøgletal som liste i stedet for KPI-bokse",
-    "done": false
+    "done": true
   },
   {
     "id": 24,

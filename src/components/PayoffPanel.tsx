@@ -5,6 +5,7 @@ import type { AppState } from '../lib/types';
 import { LineChart } from './LineChart';
 import { ParametersPanel } from './ParametersPanel';
 import { ScheduleTable } from './ScheduleTable';
+import { StrategyComparison } from './StrategyComparison';
 
 export const COLORS = ['#2563eb', '#e11d48', '#059669', '#d97706', '#7c3aed', '#0891b2', '#db2777', '#65a30d'];
 
@@ -43,6 +44,7 @@ export function PayoffPanel({ state, plan, update }: Props) {
             xLabel={(i) => formatMonth(addMonths(state.params.startMonth, i))}
           />
         </section>
+        <StrategyComparison comparison={plan.comparison} startMonth={state.params.startMonth} />
         {r.perDebt.length > 0 && (
           <section className="card">
             <h2>Indfrielse pr. lån</h2>

@@ -5,7 +5,7 @@
   --muted: #3d4550;
   --border: #c9c6bd;
   --accent: #1f4e79;
-  --accent-soft: #eef2f6;
+  --accent-soft: #f1f4f7;
   --good: #1d5e2c;
   --bad: #8f1d22;
   --warn: #6b4a00;
@@ -188,3 +188,5 @@ details.advanced .card { border: none; padding: 0; }
   .row.gap > button { flex: 1 1 100%; }
   .header { flex-direction: column; }
 }
+.progress { height: 10px; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; margin: 4px 0 8px; }
+.progress > span { display: block; height: 100%; background: var(--accent); }

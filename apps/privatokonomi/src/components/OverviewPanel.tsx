@@ -64,6 +64,14 @@ export function OverviewPanel({ state, plan, onNavigate }: Props) {
         <div className="kpis">
           <Kpi label="Nu" value={formatKr(state.savings.balance)} />
           <Kpi label="Månedligt indskud" value={formatKr(state.savings.monthlyDeposit)} />
+          {plan.buffer.target > 0 && (
+            <Kpi
+              label="Buffer"
+              value={`${Math.round(plan.buffer.progress * 100)} %`}
+              sub={plan.buffer.reachedMonth === 0 ? 'Mål nået' : Number.isFinite(plan.buffer.reachedMonth) ? `af ${formatKr(plan.buffer.target)} · nås ${formatMonth(addMonths(state.params.startMonth, plan.buffer.reachedMonth - 1))}` : `af ${formatKr(plan.buffer.target)}`}
+              tone={plan.buffer.progress >= 1 ? 'good' : undefined}
+            />
+          )}
           {lastSavings && <Kpi label={`Om ${state.params.horizonYears} år`} value={formatKr(lastSavings.balance)} sub={`${formatKr(lastSavings.realBalance)} i dagens kroner`} />}
         </div>
         <button type="button" className="link" onClick={() => onNavigate('savings')}>Se prognose →</button>

@@ -63,6 +63,7 @@ export function parseState(input: unknown): AppState {
       balance: Math.max(0, numOr(s.balance, def.savings.balance)),
       monthlyDeposit: Math.max(0, numOr(s.monthlyDeposit, def.savings.monthlyDeposit)),
       addFreedPayments: typeof s.addFreedPayments === 'boolean' ? s.addFreedPayments : def.savings.addFreedPayments,
+      bufferMonths: clamp(numOr(s.bufferMonths, def.savings.bufferMonths), 0, 24),
     },
     params: {
       extraPayment: Math.max(0, numOr(p.extraPayment, def.params.extraPayment)),

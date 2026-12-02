@@ -56,7 +56,7 @@ export function defaultState(): AppState {
       { id: 'd2', name: 'Billån', balance: 85000, annualRate: 6.5, minPayment: 2100, monthlyFee: 25, ...NO_ADJUSTMENTS },
       { id: 'd3', name: 'SU-lån', balance: 120000, annualRate: 4, minPayment: 1100, monthlyFee: 0, ...NO_ADJUSTMENTS },
     ],
-    savings: { balance: 15000, monthlyDeposit: 1000, addFreedPayments: true },
+    savings: { balance: 15000, monthlyDeposit: 1000, addFreedPayments: true, bufferMonths: 3 },
     params: {
       extraPayment: 0,
       surplusToDebtPercent: 0,

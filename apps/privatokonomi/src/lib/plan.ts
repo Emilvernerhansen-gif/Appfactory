@@ -1,6 +1,6 @@
 import { summarize, type BudgetSummary } from './budget';
 import { compareStrategies, debtsNotCoveringInterest, simulatePayoff, type PayoffOptions, type PayoffResult, type StrategyComparison } from './payoff';
-import { freedPayments, projectSavings, type SavingsRow } from './savings';
+import { freedPayments, monthsToGoal, projectSavings, type SavingsRow } from './savings';
 import type { AppState, Debt } from './types';
 
 export interface Warning {
@@ -24,6 +24,16 @@ export interface Plan {
   freeAfterExtra: number;
   warnings: Warning[];
   lowInterestDebts: Debt[];
+  buffer: Buffer;
+}
+
+export interface Buffer {
+  /** Mål i kr.: faste udgifter + gældsydelser gange antal måneder. */
+  target: number;
+  /** 0–1, hvor langt opsparingen er i dag. */
+  progress: number;
+  /** Måned (1-baseret) hvor målet nås; 0 = nået; Infinity = ikke inden for horisonten. */
+  reachedMonth: number;
 }
 
 /** Udleder alle nøgletal og prognoser fra brugerens data og parametre. */
@@ -56,6 +66,13 @@ export function buildPlan(state: AppState): Plan {
   const freeAfterExtra = summary.surplus - totalExtra;
   const lowInterestDebts = debtsNotCoveringInterest(state.debts, params.rateAdjustment);
 
+  const bufferTarget = (summary.expenses + summary.debtService) * Math.max(0, state.savings.bufferMonths);
+  const buffer: Buffer = {
+    target: bufferTarget,
+    progress: bufferTarget > 0 ? Math.min(1, state.savings.balance / bufferTarget) : 1,
+    reachedMonth: bufferTarget > 0 ? monthsToGoal(savings, bufferTarget, state.savings.balance) : 0,
+  };
+
   const warnings: Warning[] = [];
   if (summary.surplus < 0) {
     warnings.push({ level: 'error', text: 'Dine udgifter, ydelser og opsparing er større end dine indtægter.' });
@@ -74,5 +91,8 @@ export function buildPlan(state: AppState): Plan {
   if (summary.income > 0 && summary.savingsRatio < 0.05 && summary.surplus > 0) {
     warnings.push({ level: 'info', text: 'Overvej at spare mindst 5 % af din indtægt op, fx til en buffer.' });
   }
-  return { summary, surplusExtra, ownExtra, totalExtra, payoffOptions, payoff, comparison, savings, freeAfterExtra, warnings, lowInterestDebts };
+  if (bufferTarget > 0 && buffer.progress < 1 && !Number.isFinite(buffer.reachedMonth)) {
+    warnings.push({ level: 'warn', text: 'Din buffer bliver ikke nået inden for prognosens horisont. Overvej at spare mere op.' });
+  }
+  return { buffer, summary, surplusExtra, ownExtra, totalExtra, payoffOptions, payoff, comparison, savings, freeAfterExtra, warnings, lowInterestDebts };
 }

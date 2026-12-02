@@ -59,6 +59,16 @@ export function ParametersPanel({ state, plan, update, section }: Props) {
           <input type="checkbox" checked={state.savings.addFreedPayments} onChange={(e) => setS({ addFreedPayments: e.target.checked })} />
           Spar gældsbudgettet op, når gælden er betalt
         </label>
+        <Slider
+          label="Buffer"
+          value={state.savings.bufferMonths}
+          min={0}
+          max={12}
+          step={1}
+          suffix="mdr. udgifter"
+          hint={`Mål: ${formatKr(plan.buffer.target)} til uforudsete udgifter`}
+          onChange={(v) => setS({ bufferMonths: Math.min(24, Math.max(0, Math.round(v))) })}
+        />
         <Slider label="Forventet afkast" value={p.savingsReturn} min={-5} max={12} step={0.25} suffix="% p.a." onChange={(v) => setP({ savingsReturn: Math.min(50, Math.max(-50, v)) })} />
         <Slider label="Inflation" value={p.inflation} min={0} max={10} step={0.25} suffix="% p.a." onChange={(v) => setP({ inflation: Math.min(50, Math.max(-10, v)) })} />
         <Slider label="Horisont" value={p.horizonYears} min={1} max={40} step={1} suffix="år" onChange={(v) => setP({ horizonYears: Math.min(50, Math.max(1, Math.round(v))) })} />

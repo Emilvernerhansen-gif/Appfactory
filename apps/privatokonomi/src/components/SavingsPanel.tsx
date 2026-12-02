@@ -41,6 +41,26 @@ export function SavingsPanel({ state, plan, update }: Props) {
             </p>
           )}
         </section>
+        {plan.buffer.target > 0 && (
+          <section className="card">
+            <h2>Buffer</h2>
+            <div className="progress" role="progressbar" aria-label="Buffer opnået" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(plan.buffer.progress * 100)}>
+              <span style={{ width: `${plan.buffer.progress * 100}%` }} />
+            </div>
+            <dl className="summary-list">
+              <dt>Mål ({state.savings.bufferMonths} mdr. udgifter)</dt><dd>{formatKr(plan.buffer.target)}</dd>
+              <dt>Opsparet nu</dt><dd>{formatKr(state.savings.balance)} ({Math.round(plan.buffer.progress * 100)} %)</dd>
+              <dt>Nås</dt>
+              <dd>
+                {plan.buffer.reachedMonth === 0
+                  ? 'Allerede nået'
+                  : Number.isFinite(plan.buffer.reachedMonth)
+                    ? formatMonth(addMonths(state.params.startMonth, plan.buffer.reachedMonth - 1))
+                    : 'Ikke inden for horisonten'}
+              </dd>
+            </dl>
+          </section>
+        )}
         <section className="card">
           <h2>Udvikling</h2>
           <LineChart

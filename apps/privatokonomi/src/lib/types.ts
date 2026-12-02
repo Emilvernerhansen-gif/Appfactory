@@ -94,6 +94,8 @@ export interface Savings {
   monthlyDeposit: number;
   /** Indskyd frigivne gældsydelser i opsparingen, når al gæld er betalt. */
   addFreedPayments: boolean;
+  /** Ønsket buffer målt i måneders faste udgifter (0 = intet mål). */
+  bufferMonths: number;
 }
 
 export interface AppState {

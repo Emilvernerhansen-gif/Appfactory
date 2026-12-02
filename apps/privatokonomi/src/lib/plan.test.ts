@@ -29,6 +29,26 @@ describe('samlet plan', () => {
     expect(p.ownExtra).toBe(700);
     expect(p.freeAfterExtra).toBeCloseTo(before - 700);
   });
+  it('beregner buffermål og dato', () => {
+    const s = defaultState();
+    s.savings.bufferMonths = 3;
+    s.savings.balance = 0;
+    const p = buildPlan(s);
+    expect(p.buffer.target).toBeCloseTo((p.summary.expenses + p.summary.debtService) * 3);
+    expect(p.buffer.progress).toBe(0);
+    expect(p.buffer.reachedMonth).toBeGreaterThan(0);
+    expect(Number.isFinite(p.buffer.reachedMonth)).toBe(true);
+    s.savings.balance = 1e6;
+    expect(buildPlan(s).buffer.reachedMonth).toBe(0);
+    s.savings.bufferMonths = 0;
+    expect(buildPlan(s).buffer.target).toBe(0);
+  });
+  it('advarer når bufferen ikke nås', () => {
+    const s = defaultState();
+    s.savings = { ...s.savings, balance: 0, monthlyDeposit: 0, addFreedPayments: false, bufferMonths: 12 };
+    s.params.horizonYears = 1;
+    expect(buildPlan(s).warnings.map((w) => w.text).join()).toContain('buffer');
+  });
   it('advarer ved underskud og voksende gæld', () => {
     const s = defaultState();
     s.expenses.push({ id: 'x', name: 'Stort', amount: 100000, frequency: 'monthly', category: 'Andet' });

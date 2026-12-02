@@ -42,3 +42,11 @@ npm run build    # typecheck + produktionsbuild i dist/
 - Gebyrer betales oven i ydelsen og nedbringer ikke gælden.
 - Opsparingens afkast og inflation omregnes geometrisk til månedlige satser.
 - Værktøjet er vejledende og erstatter ikke rådgivning.
+
+## Én HTML-fil (fx til en Android-APK)
+
+```bash
+npm run build:single   # skriver release/privatokonomi.html
+```
+
+Filen indeholder al JS og CSS og virker offline fra `file://`. Data gemmes i `localStorage`. I en Android-WebView skal `settings.setDomStorageEnabled(true)` være slået til, ellers gemmes intet.

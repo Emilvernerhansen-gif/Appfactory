@@ -94,6 +94,50 @@ describe('afviklingsmotor', () => {
     expect(c[2].result.months).toBeGreaterThan(c[0].result.months);
   });
 
+  it('bruger lånets eget ekstra afdrag på netop det lån', () => {
+    const debts = [{ ...d('a', 10000, 0, 100), extraPayment: 400 }, d('b', 10000, 0, 100)];
+    const r = simulatePayoff(debts, { ...base, strategy: 'order', rollover: false });
+    expect(r.rows[0].debts[0].payment).toBe(500);
+    expect(r.rows[0].debts[1].payment).toBe(100);
+    expect(r.perDebt[0].payoffMonth).toBe(20);
+    expect(r.monthlyBudget).toBe(600);
+  });
+
+  it('ruller lånets ekstra afdrag videre, når det er betalt', () => {
+    const debts = [{ ...d('a', 1000, 0, 100), extraPayment: 400 }, d('b', 10000, 0, 100)];
+    const r = simulatePayoff(debts, base);
+    expect(r.rows[2].debts[1].payment).toBe(600);
+  });
+
+  it('indbetaler engangsbeløb i den valgte måned', () => {
+    const debts = [{ ...d('a', 10000, 0, 1000), lumpSum: 3000, lumpSumMonth: 2 }];
+    const r = simulatePayoff(debts, base);
+    expect(r.rows[0].totalPayment).toBe(1000);
+    expect(r.rows[1].totalPayment).toBe(4000);
+    expect(r.months).toBe(7);
+  });
+
+  it('overskydende engangsbeløb går til de andre lån', () => {
+    const debts = [{ ...d('a', 500, 0, 500), lumpSum: 2000, lumpSumMonth: 1 }, d('b', 10000, 0, 100)];
+    const r = simulatePayoff(debts, base);
+    expect(r.rows[0].debts[0].payment).toBe(500);
+    expect(r.rows[0].debts[1].payment).toBe(2100);
+  });
+
+  it('renteændring pr. lån påvirker kun det lån', () => {
+    const plain = simulatePayoff([d('a', 50000, 5, 1000)], base);
+    const up = simulatePayoff([{ ...d('a', 50000, 5, 1000), rateChange: 2 }], base);
+    expect(up.totalInterest).toBeGreaterThan(plain.totalInterest);
+    expect(debtsNotCoveringInterest([{ ...d('a', 100000, 10, 900), rateChange: 2 }]).length).toBe(1);
+  });
+
+  it('kun minimum ignorerer ekstra afdrag og engangsbeløb', () => {
+    const debts = [{ ...d('a', 10000, 0, 100), extraPayment: 900, lumpSum: 5000 }];
+    const c = compareStrategies(debts, base);
+    expect(c[2].result.months).toBe(100);
+    expect(c[0].result.months).toBeLessThan(10);
+  });
+
   it('finder lån hvor ydelsen ikke dækker renten', () => {
     expect(debtsNotCoveringInterest([d('a', 100000, 12, 900), d('b', 1000, 12, 900)]).map((x) => x.id)).toEqual(['a']);
   });

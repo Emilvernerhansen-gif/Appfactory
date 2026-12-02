@@ -52,13 +52,13 @@ export function defaultState(): AppState {
       { id: 'e8', name: 'Fritid og diverse', amount: 1500, frequency: 'monthly', category: 'Fritid' },
     ],
     debts: [
-      { id: 'd1', name: 'Kreditkort', balance: 18000, annualRate: 21.9, minPayment: 900, monthlyFee: 0, ...NO_ADJUSTMENTS },
+      { id: 'd1', name: 'Kreditkort', balance: 18000, annualRate: 21.9, minPayment: 900, monthlyFee: 0, ...NO_ADJUSTMENTS, extraPayment: 500 },
       { id: 'd2', name: 'Billån', balance: 85000, annualRate: 6.5, minPayment: 2100, monthlyFee: 25, ...NO_ADJUSTMENTS },
       { id: 'd3', name: 'SU-lån', balance: 120000, annualRate: 4, minPayment: 1100, monthlyFee: 0, ...NO_ADJUSTMENTS },
     ],
     savings: { balance: 15000, monthlyDeposit: 1000, addFreedPayments: true },
     params: {
-      extraPayment: 500,
+      extraPayment: 0,
       surplusToDebtPercent: 0,
       strategy: 'avalanche',
       rollover: true,

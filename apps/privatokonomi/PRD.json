@@ -97,7 +97,7 @@
   {
     "id": 20,
     "task": "Afviklingsmotor og plan: brug parametre pr. lån, 'kun minimum' uden justeringer, rådighedsbeløb fratrækker alle ekstra afdrag",
-    "done": false
+    "done": true
   },
   {
     "id": 21,

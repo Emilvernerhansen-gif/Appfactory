@@ -13,10 +13,21 @@ describe('samlet plan', () => {
     const s = defaultState();
     s.params.extraPayment = 0;
     s.params.surplusToDebtPercent = 50;
+    s.debts.forEach((d) => (d.extraPayment = 0));
     const p = buildPlan(s);
     expect(p.surplusExtra).toBeCloseTo(p.summary.surplus / 2);
     expect(p.totalExtra).toBeCloseTo(p.surplusExtra);
     expect(p.freeAfterExtra).toBeCloseTo(p.summary.surplus / 2);
+  });
+  it('trækker lånenes egne ekstra afdrag fra rådighedsbeløbet', () => {
+    const s = defaultState();
+    s.params.extraPayment = 0;
+    s.debts.forEach((d) => (d.extraPayment = 0));
+    const before = buildPlan(s).freeAfterExtra;
+    s.debts[1].extraPayment = 700;
+    const p = buildPlan(s);
+    expect(p.ownExtra).toBe(700);
+    expect(p.freeAfterExtra).toBeCloseTo(before - 700);
   });
   it('advarer ved underskud og voksende gæld', () => {
     const s = defaultState();

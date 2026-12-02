@@ -12,7 +12,9 @@ export interface Plan {
   summary: BudgetSummary;
   /** Ekstra afdrag fra overskuddet (kr./md.). */
   surplusExtra: number;
-  /** Samlet ekstra afdrag pr. måned. */
+  /** Sum af lånenes egne ekstra afdrag (kr./md.). */
+  ownExtra: number;
+  /** Samlet ekstra afdrag pr. måned (fælles + overskud + pr. lån). */
   totalExtra: number;
   payoffOptions: PayoffOptions;
   payoff: PayoffResult;
@@ -30,9 +32,11 @@ export function buildPlan(state: AppState): Plan {
   const summary = summarize(state.incomes, state.expenses, state.debts, state.savings.monthlyDeposit);
   const surplusExtra = Math.max(0, summary.surplus) * (params.surplusToDebtPercent / 100);
   const hasDebt = state.debts.some((d) => d.balance > 0);
-  const totalExtra = hasDebt ? params.extraPayment + surplusExtra : 0;
+  const ownExtra = state.debts.reduce((s, d) => s + (d.balance > 0 ? Math.max(0, d.extraPayment ?? 0) : 0), 0);
+  const sharedExtra = hasDebt ? params.extraPayment + surplusExtra : 0;
+  const totalExtra = sharedExtra + ownExtra;
   const payoffOptions: PayoffOptions = {
-    extraPayment: totalExtra,
+    extraPayment: sharedExtra,
     strategy: params.strategy,
     rollover: params.rollover,
     rateAdjustment: params.rateAdjustment,
@@ -48,14 +52,15 @@ export function buildPlan(state: AppState): Plan {
     months: params.horizonYears * 12,
     extraDeposit: freed,
   });
-  const freeAfterExtra = summary.surplus - (hasDebt ? params.extraPayment + surplusExtra : 0);
+  // Andelen af overskuddet er per definition en del af overskuddet, så den trækkes fra som de øvrige ekstra afdrag
+  const freeAfterExtra = summary.surplus - totalExtra;
   const lowInterestDebts = debtsNotCoveringInterest(state.debts, params.rateAdjustment);
 
   const warnings: Warning[] = [];
   if (summary.surplus < 0) {
     warnings.push({ level: 'error', text: 'Dine udgifter, ydelser og opsparing er større end dine indtægter.' });
   } else if (freeAfterExtra < 0) {
-    warnings.push({ level: 'warn', text: 'Det ekstra afdrag er større end dit månedlige overskud.' });
+    warnings.push({ level: 'warn', text: 'De ekstra afdrag er større end dit månedlige overskud.' });
   }
   for (const d of lowInterestDebts) {
     warnings.push({ level: 'error', text: `Minimumsydelsen på "${d.name}" dækker ikke renterne – gælden vokser.` });
@@ -69,5 +74,5 @@ export function buildPlan(state: AppState): Plan {
   if (summary.income > 0 && summary.savingsRatio < 0.05 && summary.surplus > 0) {
     warnings.push({ level: 'info', text: 'Overvej at spare mindst 5 % af din indtægt op, fx til en buffer.' });
   }
-  return { summary, surplusExtra, totalExtra, payoffOptions, payoff, comparison, savings, freeAfterExtra, warnings, lowInterestDebts };
+  return { summary, surplusExtra, ownExtra, totalExtra, payoffOptions, payoff, comparison, savings, freeAfterExtra, warnings, lowInterestDebts };
 }

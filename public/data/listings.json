@@ -1,7 +1,7 @@
 {
  "version": 1,
  "source": "Boligsiden.dk",
- "fetchedAt": "2026-12-06T06:06:07.386Z",
+ "fetchedAt": "2026-12-06T14:12:05.699Z",
  "center": {
   "name": "Taulov",
   "lat": 55.538146,
@@ -253,7 +253,7 @@
    "energy": "G",
    "days": 68,
    "expense": 2838,
-   "image": "https://images.boligsiden.dk/images/case/312fcf70-96bd-414a-a681-a1f31f4467f3/600x400/5376979c-db19-4984-8646-a09a3144f0a1.webp?h=0809e2b8fb7339703a28245923abf8743662ee7f8cda0e17abe1dd322677311c",
+   "image": "https://images.boligsiden.dk/images/case/312fcf70-96bd-414a-a681-a1f31f4467f3/600x400/5376979c-db19-4984-8646-a09a3144f0a1.webp?h=ca3e53dbdb71d25b14df8f9cc2b33f8bf464d875016a5dc43819249f5183e22a",
    "url": "https://www.boligsiden.dk/adresse/nr.-bjertvej-133-6000-kolding",
    "firstSeen": "2026-12-01T18:02:08.477Z"
   },

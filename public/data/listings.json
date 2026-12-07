@@ -1,7 +1,7 @@
 {
  "version": 1,
  "source": "Boligsiden.dk",
- "fetchedAt": "2026-12-07T06:27:04.880Z",
+ "fetchedAt": "2026-12-07T12:10:49.903Z",
  "center": {
   "name": "Taulov",
   "lat": 55.538146,
@@ -66,6 +66,25 @@
    "image": "https://images.boligsiden.dk/images/case/16901394-82a6-4d24-8da2-a587bf968543/600x400/d25d7110-79d6-4ef4-9622-e9c8ea91017a.webp?h=c16a806e0e5177cd6dbaad704a11d0cccd4e9faf54fa13a4868ad18ef97377cf",
    "url": "https://www.boligsiden.dk/adresse/holmemarksvej-36-7000-fredericia",
    "firstSeen": "2026-12-01T18:02:08.477Z"
+  },
+  {
+   "id": "b3c04122-d4b1-4f17-88a1-8f76414f8b6d",
+   "address": "Østergade 21",
+   "zip": 7000,
+   "city": "Fredericia",
+   "type": "villa",
+   "price": 995000,
+   "km": 1.01,
+   "area": 333,
+   "lot": 759,
+   "rooms": 9,
+   "year": 1910,
+   "energy": "C",
+   "days": 122,
+   "expense": 1889,
+   "image": "https://images.boligsiden.dk/images/case/b3c04122-d4b1-4f17-88a1-8f76414f8b6d/600x400/db11d08e-d5ea-4926-9fa9-4e18b1403e94.webp?h=6966868936bf39a9277175b3de0fa4164514f3c40d3bd7cd2b9a016f19745e57",
+   "url": "https://www.boligsiden.dk/adresse/oestergade-21-7000-fredericia",
+   "firstSeen": "2026-12-07T12:10:49.903Z"
   },
   {
    "id": "44f96cd0-b5b7-474d-8c45-5243a2b11ae3",

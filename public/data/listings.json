@@ -1,7 +1,7 @@
 {
  "version": 1,
  "source": "Boligsiden.dk",
- "fetchedAt": "2026-12-11T06:47:29.808Z",
+ "fetchedAt": "2026-12-11T14:55:39.421Z",
  "center": {
   "name": "Taulov",
   "lat": 55.538146,
@@ -111,7 +111,7 @@
    "zip": 7000,
    "city": "Fredericia",
    "type": "villa",
-   "price": 695000,
+   "price": 595000,
    "km": 1.8,
    "area": 126,
    "lot": 618,
